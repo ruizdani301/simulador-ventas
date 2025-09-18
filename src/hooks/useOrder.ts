@@ -37,7 +37,8 @@ export function useOrder() {
      }
     
     const placeOrder = ()=>{
-        console.log("en place order")
+        setOrder([])
+        setTip(0)
     } 
     return {
         order,

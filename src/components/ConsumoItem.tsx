@@ -9,10 +9,7 @@ export function ConsumoItem({order, removeItem}:orderProps) {
     <div>
         <h2 className='font-black text-4xl'>Consumo</h2>
         <div className='space-y-3 mt-5'>
-            {order.length === 0 ? (
-                <p className='text-center'>No hay elementos en el consumo</p>
-            ) : (
-                order.map(item =>(
+            {order.map(item =>(
                    
                     <div key={item.id} className='flex justify-between border-t items-center border-fuchsia-200 last-of-type:border-b'>
                         <div>
@@ -27,8 +24,8 @@ export function ConsumoItem({order, removeItem}:orderProps) {
                         </button>
                     </div>
 
-                ))
-            )}
+            ))}
+            
         </div>
     </div>
   )

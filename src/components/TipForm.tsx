@@ -19,6 +19,7 @@ const tipOptions = [
 ]
 type TipProps = {
   setTip: React.Dispatch<React.SetStateAction<number>>
+  tip : number
 }
 
 export function TipForm({tip, setTip}:TipProps) {
@@ -26,16 +27,17 @@ export function TipForm({tip, setTip}:TipProps) {
     <div>
       <h3 className=" ">
         <form action="">
-          {tipOptions.map(tip =>(
-            <div key={tip.id} className="flex gap-2.5">
-              <label htmlFor={tip.id}>{tip.label}</label>
+          {tipOptions.map(tipValue =>(
+            <div key={tipValue.id} className="flex gap-2.5">
+              <label htmlFor={tipValue.id}>{tipValue.label}</label>
               <input
-                  id={tip.id}
+                  id={tipValue.id}
                   type="radio"
                   name="tip"
-                  value={tip.value}
-                  onChange={e => setTip(Number(e.target.value))} />
-
+                  value={tipValue.value}
+                  onChange={e => setTip(Number(e.target.value))}
+                  checked={tip == tipValue.value} />
+                  
             </div>
           ))}
           

@@ -29,19 +29,24 @@ function App() {
         ))}
         </div>
       </div>
+      
       <div className='mt-1 space-y-3 border border-dashed border-slate-300 p-5'>
-        <ConsumoItem
-        order={order}
-        removeItem={removeItem}/>
-        <TipForm
-        setTip={setTip}/>
-        <TotalConsum
-          order={order}
-          tip={tip}
-          placeOrder={placeOrder}/>
-          
-        
+        {order.length > 0?(
+        <>
+          <ConsumoItem
+            order={order}
+            removeItem={removeItem}/>
+          <TipForm
+            setTip={setTip}
+            tip={tip}/>
+          <TotalConsum
+            order={order}
+            tip={tip}
+            placeOrder={placeOrder}/>
+        </>  
+        ):(<p className='text-center'>No hay elementos en el consumo</p>)}
       </div>
+      
 
     </main>
     </>
