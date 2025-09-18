@@ -1,69 +1,47 @@
-# React + TypeScript + Vite
+# Simulador de Propinas y Consumos
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una aplicación web desarrollada con **React**, **TypeScript** y **Vite** que permite simular el cálculo de propinas y el consumo en un restaurante. El objetivo es facilitar la gestión de pedidos, visualizar el menú, calcular el total a pagar y agregar una propina personalizada.
 
-Currently, two official plugins are available:
+## Características principales
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Visualización del menú:** Muestra los platillos disponibles con sus precios.
+- **Gestión de consumo:** Permite agregar y quitar productos del pedido.
+- **Cálculo de propina:** El usuario puede seleccionar o ingresar el porcentaje de propina.
+- **Resumen del pedido:** Muestra el total del consumo, la propina y el monto final a pagar.
+- **Interfaz moderna:** Utiliza Tailwind CSS para estilos responsivos y atractivos.
 
-## Expanding the ESLint configuration
+## Tecnologías utilizadas
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React:** Biblioteca principal para construir la interfaz de usuario.
+- **TypeScript:** Tipado estático para mayor robustez y mantenibilidad.
+- **Vite:** Herramienta de desarrollo rápida con soporte para HMR (Hot Module Replacement).
+- **Tailwind CSS:** Framework de utilidades para estilos rápidos y personalizables.
+- **ESLint:** Linter para mantener la calidad y consistencia del código.
+- **React Hooks:** Para la gestión del estado y lógica de negocio.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Estructura del proyecto
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+- `/src/components`: Componentes reutilizables como el menú, el formulario de propina y el resumen del pedido.
+- `/src/hooks`: Hooks personalizados para la lógica de la orden.
+- `/src/types`: Definiciones de tipos TypeScript para los datos del menú y pedidos.
+- `/src/data`: Datos simulados del menú.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Instalación y ejecución
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+1. Instala las dependencias:
+   ```bash
+   npm install
+   ```
+2. Inicia el servidor de desarrollo:
+   ```bash
+   npm run dev
+   ```
+3. Abre [http://localhost:5173](http://localhost:5173) en tu navegador para ver la aplicación.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Contribución
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Las contribuciones son bienvenidas. Puedes crear issues o pull requests para mejorar la funcionalidad, corregir errores o proponer nuevas características.
+
+---
+
+**¡Explora el simulador y facilita el cálculo de propinas en tu restaurante!**
